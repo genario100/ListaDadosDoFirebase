@@ -1,12 +1,50 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ListaDadosDoFirebase.Views.Dados_Na_Lista"
-             Title="Dados_Na_Lista">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+<ContentPage
+    x:Class="ListaDadosDoFirebase.Views.Dados_Na_Lista"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:ListaDadosDoFirebase.Models"
+    Title="Veículos">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <Label Text="Veículos (Firebase Realtime)" FontSize="22" FontAttributes="Bold" />
+
+        <Entry x:Name="FiltroEntry_1"
+               Placeholder="Filtrar por nome, placa ou proprietário..."
+               TextChanged="FiltroEntry_TextChanged" />
+
+        <Button Text="Atualizar" Clicked="OnAtualizarClicked" />
+
+        <CollectionView x:Name="Veiculos_CollectionView_1"
+                        ItemsSource="{Binding Veiculos}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Models_Lista_Dados">
+                    <Frame Padding="12" Margin="0,6" HasShadow="False" BorderColor="{DynamicResource SeparatorColor}" CornerRadius="8">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnItemTapped" />
+                            </Grid.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Nome, StringFormat='Carro: {}'}" FontSize="18" FontAttributes="Bold" />
+                                <HorizontalStackLayout Spacing="16">
+                                    <Label Text="{Binding Propietario, StringFormat='Placa: {}'}"/>
+                                    <Label Text="{Binding Placa, StringFormat='Propietario: {}'}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24" Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Nenhum veículo encontrado." FontAttributes="Italic" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
     </VerticalStackLayout>
 </ContentPage>
